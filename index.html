@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Etsy Listing Checker — Title, Tags &amp; Description</title>
+<meta name="description" content="Free Etsy Listing Checker: paste your title, tags and description and see what breaks Etsy's limits before you publish. Runs in your browser; nothing is uploaded." />
+<link rel="canonical" href="https://robertomellado1919.github.io/etsy-listing-checker/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Free Etsy Listing Checker — Title, Tags &amp; Description" />
+<meta property="og:description" content="Check an Etsy title, 13 tags and description against Etsy's limits before you publish. Free, runs in your browser." />
+<meta property="og:url" content="https://robertomellado1919.github.io/etsy-listing-checker/" />
+<style>
+  :root { --fondo:#f7f2ea; --panel:#fbf8f3; --tinta:#2f2e2b; --suave:#6b6a64; --linea:#e2d9ca; --ok:#4f7a54; --aviso:#b07a1e; --error:#a8433a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.55 "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 36px 20px 60px; }
+  h1 { font: 34px/1.2 Georgia, serif; margin: 0 0 6px; }
+  .bajada { color: var(--suave); margin: 0 0 26px; }
+  label { display: block; font-weight: 600; margin: 20px 0 6px; }
+  .ayuda { font-weight: normal; color: var(--suave); font-size: 14px; }
+  input, textarea { width: 100%; padding: 11px 12px; font: inherit; border: 1px solid var(--linea); background: #fff; color: var(--tinta); }
+  textarea { min-height: 120px; resize: vertical; }
+  .contador { font-size: 13px; color: var(--suave); margin-top: 4px; text-align: right; }
+  .contador.pasado { color: var(--error); font-weight: 600; }
+  .fichas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ficha { padding: 3px 9px; font-size: 13px; background: var(--panel); border: 1px solid var(--linea); }
+  .ficha.mala { border-color: var(--error); color: var(--error); }
+  .ficha.repetida { border-color: var(--aviso); color: var(--aviso); }
+  .resultado { margin-top: 30px; padding: 20px 22px; background: var(--panel); border: 1px solid var(--linea); }
+  .resultado h2 { font: 22px Georgia, serif; margin: 0 0 12px; }
+  .resultado ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .resultado li { padding-left: 26px; position: relative; }
+  .resultado li::before { position: absolute; left: 0; font-weight: 700; }
+  li.ok::before { content: "✓"; color: var(--ok); }
+  li.aviso::before { content: "!"; color: var(--aviso); }
+  li.error::before { content: "✕"; color: var(--error); }
+  .enlace { background: none; border: none; padding: 0; font: inherit; color: var(--error); text-decoration: underline; cursor: pointer; }
+  .vista { margin-top: 16px; font-size: 14px; color: var(--suave); }
+  .vista b { color: var(--tinta); font-weight: 600; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--suave); }
+  .caja { margin-top: 40px; background: var(--panel); border: 1px solid var(--linea); padding: 20px 22px; }
+  .caja h2 { font: 24px/1.2 Georgia, serif; margin: 0 0 10px; }
+  .caja p { margin: 0 0 10px; }
+  .boton-toolkit { display: inline-block; margin-top: 10px; padding: 13px 22px; background: var(--ok); color: #fff; font-weight: 700; text-decoration: none; border-radius: 4px; }
+  .boton-toolkit:hover, .boton-toolkit:focus { background: #3f6244; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Etsy Listing Checker</h1>
+  <p class="bajada">Paste your title, tags and description to check them against Etsy's limits before you publish. Everything runs in your browser; nothing is sent anywhere. <button type="button" id="ejemplo" class="enlace">Try an example</button></p>
+
+  <label for="titulo">Title <span class="ayuda">· up to 140 characters</span></label>
+  <input id="titulo" autocomplete="off" />
+  <div class="contador" id="c-titulo">0 / 140</div>
+
+  <label for="etiquetas">Tags <span class="ayuda">· up to 13, separated by commas, 20 characters each</span></label>
+  <textarea id="etiquetas" rows="3"></textarea>
+  <div class="fichas" id="fichas"></div>
+
+  <label for="descripcion">Description <span class="ayuda">· optional</span></label>
+  <textarea id="descripcion"></textarea>
+
+  <section class="resultado" aria-live="polite">
+    <h2 id="veredicto">Paste a listing to start</h2>
+    <ul id="lista"></ul>
+    <p class="vista" id="vista"></p>
+  </section>
+
+    <section class="caja">
+    <h2>What this checker looks at</h2>
+    <p>It counts your title against Etsy's 140-character limit and flags a symbol used more than once (%, : or &amp;) and more than three words in all caps.</p>
+    <p>It checks your tags: no more than 13, 20 characters or fewer each, only characters Etsy accepts, no duplicates, and a nudge when most of them are single words.</p>
+    <p>It also looks at the first line of your description, because that is what shows in search previews, and shows roughly how much of your title appears on a phone.</p>
+    <p>Etsy changes its rules from time to time, so treat this as a quick pre-flight check: the Etsy listing editor has the final word.</p>
+  </section>
+
+  <section class="caja">
+    <h2>Need the rest of your Etsy toolkit?</h2>
+    <p>Ten browser tools for Etsy sellers: profit calculator, listing checker, coupon calculator, tag gap analyzer and more. One payment, no subscription.</p>
+    <a class="boton-toolkit" href="https://tooler.gumroad.com/l/etsy-seller-toolkit">Get the Etsy Seller Toolkit — 10 tools, $9</a>
+  </section>
+
+  <footer>Made by Tooler. Limits checked: title length and special characters, all-caps words, number and length of tags, allowed tag characters, duplicate tags, single-word tags and the first line of the description. Etsy changes its rules from time to time: when in doubt, the Etsy listing editor has the final word.</footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const TITULO_MAX = 140;
+  const ETIQUETAS_MAX = 13;
+  const ETIQUETA_LARGO = 20;
+  // Etsy only accepts letters, numbers, spaces, hyphens, apostrophes and ™ © ® in tags.
+  const ETIQUETA_VALIDA = /^[\p{L}\p{N} \-'™©®]+$/u;
+
+  function etiquetasDe(texto) {
+    return texto.split(/[,\n]/).map((t) => t.trim()).filter(Boolean);
+  }
+
+  function revisar() {
+    const titulo = $("titulo").value.trim();
+    const etiquetas = etiquetasDe($("etiquetas").value);
+    const descripcion = $("descripcion").value.trim();
+    const puntos = [];
+    const agregar = (tipo, texto) => puntos.push({ tipo, texto });
+
+    $("c-titulo").textContent = `${titulo.length} / ${TITULO_MAX}`;
+    $("c-titulo").classList.toggle("pasado", titulo.length > TITULO_MAX);
+
+    if (!titulo && etiquetas.length === 0) {
+      $("veredicto").textContent = "Paste a listing to start";
+      $("lista").replaceChildren();
+      $("vista").textContent = "";
+      $("fichas").replaceChildren();
+      return;
+    }
+
+    // Título
+    if (!titulo) agregar("error", "The title is empty.");
+    else if (titulo.length > TITULO_MAX) agregar("error", `The title is ${titulo.length - TITULO_MAX} characters over the limit.`);
+    else agregar("ok", `Title length is fine (${titulo.length} of ${TITULO_MAX}).`);
+
+    for (const simbolo of ["%", ":", "&"]) {
+      const veces = titulo.split(simbolo).length - 1;
+      if (veces > 1) agregar("error", `"${simbolo}" appears ${veces} times in the title; Etsy allows it only once.`);
+    }
+    const mayusculas = titulo.split(/\s+/).filter((p) => p.length > 1 && /[A-Z]/.test(p) && p === p.toUpperCase() && /[A-Z]{2,}/.test(p));
+    if (mayusculas.length > 3) agregar("error", `The title has ${mayusculas.length} words in all caps; Etsy allows up to 3.`);
+    if (titulo && titulo.length < 40) agregar("aviso", "The title is short: buyers search with many different phrases, and longer titles match more of them.");
+
+    // Etiquetas
+    const fichas = [];
+    const vistas = new Map();
+    for (const etiqueta of etiquetas) vistas.set(etiqueta.toLowerCase(), (vistas.get(etiqueta.toLowerCase()) ?? 0) + 1);
+
+    if (etiquetas.length === 0) agregar("error", "No tags yet: Etsy gives you 13, and each one is a free way to be found.");
+    else if (etiquetas.length > ETIQUETAS_MAX) agregar("error", `${etiquetas.length} tags: Etsy allows ${ETIQUETAS_MAX}. Remove ${etiquetas.length - ETIQUETAS_MAX}.`);
+    else if (etiquetas.length < ETIQUETAS_MAX) agregar("aviso", `${etiquetas.length} of ${ETIQUETAS_MAX} tags used: you're leaving ${ETIQUETAS_MAX - etiquetas.length} empty.`);
+    else agregar("ok", "All 13 tags used.");
+
+    const largas = etiquetas.filter((t) => t.length > ETIQUETA_LARGO);
+    if (largas.length) agregar("error", `Too long (over ${ETIQUETA_LARGO} characters): ${largas.map((t) => `"${t}" (${t.length})`).join(", ")}.`);
+    const invalidas = etiquetas.filter((t) => !ETIQUETA_VALIDA.test(t));
+    if (invalidas.length) agregar("error", `Characters Etsy won't accept in tags: ${invalidas.map((t) => `"${t}"`).join(", ")}. Use only letters, numbers, spaces, hyphens and apostrophes.`);
+    const repetidas = [...vistas].filter(([, n]) => n > 1).map(([t]) => t);
+    if (repetidas.length) agregar("aviso", `Duplicate tags waste a slot: ${repetidas.map((t) => `"${t}"`).join(", ")}.`);
+    const unaPalabra = etiquetas.filter((t) => !t.includes(" "));
+    if (unaPalabra.length > 4) agregar("aviso", `${unaPalabra.length} tags are single words. Phrases like "gift for mom" usually match real searches better.`);
+    if (etiquetas.length && !largas.length && !invalidas.length) agregar("ok", "Every tag is within length and uses allowed characters.");
+
+    for (const etiqueta of etiquetas) {
+      const ficha = document.createElement("span");
+      const mala = etiqueta.length > ETIQUETA_LARGO || !ETIQUETA_VALIDA.test(etiqueta);
+      ficha.className = "ficha" + (mala ? " mala" : vistas.get(etiqueta.toLowerCase()) > 1 ? " repetida" : "");
+      ficha.textContent = `${etiqueta} · ${etiqueta.length}`;
+      fichas.push(ficha);
+    }
+    $("fichas").replaceChildren(...fichas);
+
+    // Descripción
+    if (descripcion) {
+      const primera = descripcion.split("\n")[0];
+      if (primera.length < 60) agregar("aviso", "The first line of the description is short. It's what shows in search previews: make it describe the item.");
+      else agregar("ok", "The description opens with a real sentence about the item.");
+    }
+
+    const errores = puntos.filter((p) => p.tipo === "error").length;
+    const avisos = puntos.filter((p) => p.tipo === "aviso").length;
+    $("veredicto").textContent = errores
+      ? `${errores} ${errores === 1 ? "problem" : "problems"} Etsy won't accept`
+      : avisos
+        ? `Ready to publish, with ${avisos} ${avisos === 1 ? "suggestion" : "suggestions"}`
+        : "Ready to publish";
+    $("lista").replaceChildren(
+      ...puntos
+        .sort((a, b) => ["error", "aviso", "ok"].indexOf(a.tipo) - ["error", "aviso", "ok"].indexOf(b.tipo))
+        .map((p) => {
+          const li = document.createElement("li");
+          li.className = p.tipo;
+          li.textContent = p.texto;
+          return li;
+        }),
+    );
+
+    // Lo que se ve en la búsqueda del teléfono: más o menos los primeros 40 caracteres.
+    $("vista").innerHTML = "";
+    if (titulo) {
+      const b = document.createElement("b");
+      b.textContent = titulo.slice(0, 40) + (titulo.length > 40 ? "…" : "");
+      $("vista").append("On a phone, search results show about this much: ", b);
+    }
+  }
+
+  // Una publicación con los errores típicos, para ver la herramienta en acción.
+  const EJEMPLO = {
+    titulo: "BIRTH FLOWER SHIRT: Floral Tee: CUTE GIFT For MOM & Grandma & Sister, Botanical T-Shirt",
+    etiquetas: "birth flower shirt, floral tee, gift for mom, botanical t-shirt for women, mothers day gift, flowers, gift, gift for mom, cottagecore, plant lover gift",
+    descripcion: "Cute shirt.\nPrinted on soft cotton and made to order.",
+  };
+  $("ejemplo").addEventListener("click", () => {
+    $("titulo").value = EJEMPLO.titulo;
+    $("etiquetas").value = EJEMPLO.etiquetas;
+    $("descripcion").value = EJEMPLO.descripcion;
+    revisar();
+  });
+
+  for (const id of ["titulo", "etiquetas", "descripcion"]) $(id).addEventListener("input", revisar);
+  $("ejemplo").click();
+  // revisar();
+</script>
+</body>
+</html>
