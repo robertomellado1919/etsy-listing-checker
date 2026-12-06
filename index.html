@@ -44,7 +44,77 @@
   .caja p { margin: 0 0 10px; }
   .boton-toolkit { display: inline-block; margin-top: 10px; padding: 13px 22px; background: var(--ok); color: #fff; font-weight: 700; text-decoration: none; border-radius: 4px; }
   .boton-toolkit:hover, .boton-toolkit:focus { background: #3f6244; }
+  .faq details { border-top: 1px solid var(--linea); padding: 10px 0; }
+  .faq details:last-of-type { border-bottom: 1px solid var(--linea); }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq details p { margin: 8px 0 0; }
+  .otras ul { margin: 0; padding-left: 20px; }
+  .otras li { margin: 6px 0; }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does the Etsy Listing Checker look at?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It checks your title length, how symbols and all-caps words are used, your tags, and the first line of your description."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long can an Etsy title be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The checker uses 140 characters, which is Etsy's limit. It counts as you type and tells you how many characters you are over."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many tags can I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Etsy allows up to 13 tags of 20 characters or fewer each. The checker flags empty slots, tags that are too long, duplicates and characters Etsy won't accept."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the first line of the description matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is what often shows in search previews, so the checker warns you when it is short and suggests describing the item right away."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it show how my title looks on a phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It shows roughly how much of your title appears on a small screen, so you can put the important words first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my listing text saved anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Everything runs in your browser; nothing is sent or stored."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the Etsy listing editor still the final word?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Etsy changes its rules from time to time, so treat this as a quick pre-flight check before you publish."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <main>
@@ -74,6 +144,26 @@
     <p>It checks your tags: no more than 13, 20 characters or fewer each, only characters Etsy accepts, no duplicates, and a nudge when most of them are single words.</p>
     <p>It also looks at the first line of your description, because that is what shows in search previews, and shows roughly how much of your title appears on a phone.</p>
     <p>Etsy changes its rules from time to time, so treat this as a quick pre-flight check: the Etsy listing editor has the final word.</p>
+  </section>
+
+  <section class="caja otras">
+    <h2>More free Etsy tools</h2>
+    <ul>
+      <li><a href="https://robertomellado1919.github.io/etsy-profit-calculator/">Etsy Fee &amp; Profit Calculator</a>: see what you keep from each sale after Etsy and Printify costs.</li>
+      <li><a href="https://robertomellado1919.github.io/etsy-coupon-calculator/">Etsy Coupon &amp; Sale Calculator</a>: find the biggest discount you can run without losing money.</li>
+      <li><a href="https://robertomellado1919.github.io/etsy-return-policy-generator/">Etsy Return Policy Generator</a>: write a return policy ready to paste into Shop Policies.</li>
+    </ul>
+  </section>
+
+  <section class="caja faq">
+    <h2>FAQ</h2>
+    <details><summary>What does the Etsy Listing Checker look at?</summary><p>It checks your title length, how symbols and all-caps words are used, your tags, and the first line of your description.</p></details>
+    <details><summary>How long can an Etsy title be?</summary><p>The checker uses 140 characters, which is Etsy&#x27;s limit. It counts as you type and tells you how many characters you are over.</p></details>
+    <details><summary>How many tags can I use?</summary><p>Etsy allows up to 13 tags of 20 characters or fewer each. The checker flags empty slots, tags that are too long, duplicates and characters Etsy won&#x27;t accept.</p></details>
+    <details><summary>Why does the first line of the description matter?</summary><p>It is what often shows in search previews, so the checker warns you when it is short and suggests describing the item right away.</p></details>
+    <details><summary>Does it show how my title looks on a phone?</summary><p>Yes. It shows roughly how much of your title appears on a small screen, so you can put the important words first.</p></details>
+    <details><summary>Is my listing text saved anywhere?</summary><p>No. Everything runs in your browser; nothing is sent or stored.</p></details>
+    <details><summary>Is the Etsy listing editor still the final word?</summary><p>Yes. Etsy changes its rules from time to time, so treat this as a quick pre-flight check before you publish.</p></details>
   </section>
 
   <section class="caja">
